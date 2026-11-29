@@ -1,0 +1,5 @@
+configuration,correct,total,accuracy_percent
+float32_reference,33,48,68.75
+int16_s1,33,48,68.75
+int8_s1,34,48,70.83333333333334
+int8_s05,28,48,58.333333333333336
