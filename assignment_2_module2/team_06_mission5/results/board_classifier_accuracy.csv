@@ -1,0 +1,5 @@
+setting,laptop_test_correct,board_test_correct,total_test_clips,laptop_test_accuracy_percent,board_test_accuracy_percent
+int16_s1,33,33,48,68.75,68.75
+int8_s1,34,34,48,70.8333,70.8333
+int8_s05,28,28,48,58.3333,58.3333
+int16_8k_nofilter,26,14,48,54.1667,29.1667
