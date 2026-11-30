@@ -1,0 +1,14 @@
+{
+  "team": 6,
+  "clips": 144,
+  "sampling_rate": 16000,
+  "format": "i16",
+  "window": 480,
+  "hop": 320,
+  "nfft": 512,
+  "mels": 40,
+  "samples": 2304000,
+  "bytes": 4608000,
+  "expected_crc32": "4b7fbfb9",
+  "flash_crc32": "4b7fbfb9"
+}
