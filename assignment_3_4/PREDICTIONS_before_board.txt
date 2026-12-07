@@ -1,0 +1,26 @@
+PREDICTIONS FOR TASKS 4, 7 AND 8, written by Claude on 1 December 2026, BEFORE any board result.
+(The README says: ask an LLM to predict, and write the prediction down. These are estimates
+from general knowledge of the ESP32-S3; the board's real numbers are what we report.)
+
+Model facts: 40,742 parameters = 40,742 multiply-adds per inference. int8 models are about
+41 KB of weights; float32 is about 163 KB.
+
+Task 4 (PTQ): 8 and 6 bit should match float. 4 and 3 bit should drop a little. 2 bit
+(weights only -1, 0, +1) should drop a lot.
+
+Task 7 (where the model lives):
+ - Warm times should barely depend on flash vs SRAM vs PSRAM: after the first pass the
+   weights sit in the cache. The int8 model (41 KB) is a bit bigger than a 32 KB data cache,
+   so warm runs are not perfectly cached.
+ - Cold times: flash and PSRAM should be clearly slower than warm (every weight is fetched
+   through the slow path); PSRAM probably the slowest. SRAM cold should be about the same
+   as warm, because internal SRAM is not cached.
+ - Fit: the int8 models (about 41 KB) fit in SRAM. The float model (about 163 KB) may or may
+   not fit in internal SRAM, depending on how much heap is free.
+
+Task 8 (kernels, int8 models):
+ - c (plain loop): about 0.5 to 1.5 ms per inference.
+ - ansi (ESP-NN portable C): modest gain, about 1x to 2x faster than c.
+ - simd (ESP-NN with vector instructions): clearly fastest, about 3x to 8x faster than c.
+ - Answers should match c on nearly all 120 windows; a few windows may differ because ESP-NN
+   requantises with an integer multiplier and shift, and rounds twice.
